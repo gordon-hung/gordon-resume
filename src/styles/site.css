@@ -1,0 +1,25 @@
+:root {
+  --accent: #00b4d9;
+  --el-color-primary: #00b4d9;
+}
+
+html {
+  scroll-padding-top: 70px;
+}
+
+body {
+  color: #555;
+}
+
+.section-alt {
+  background: #f7f9fb;
+}
+
+.section-padding {
+  padding: 70px 0;
+}
+
+.section-title {
+  font-size: 34px;
+  margin-bottom: 40px;
+}
