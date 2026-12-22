@@ -34,7 +34,7 @@ The repo is set up for review and maintenance with GitHub Copilot Agent Mode in 
 | File | Purpose |
 |---|---|
 | [`.vscode/mcp.json`](.vscode/mcp.json) | MCP servers: **GitHub** (`https://api.githubcopilot.com/mcp/`, issues and pull requests) and **Playwright** (`@playwright/mcp`, opens the site, takes screenshots, checks the language switch). No tokens are stored: GitHub signs in through VS Code. |
-| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Rules Copilot follows: resume facts only from Gordon's 2025-09 104 resume, no age, phone, address, gender or military service, `gordonhung1990@gmail.com` as the only e-mail, commits authored with the repo's noreply address, `npm run lint` and `npm run build` after every change. |
+| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Rules Copilot follows: resume facts only from Gordon's 2025-09 104 resume (facts provided directly by Gordon may also be used), no age, phone, address, gender or military service, `gordonhung1990@gmail.com` as the only e-mail, commits authored with the repo's noreply address, `npm run lint` and `npm run build` after every change. |
 | [`.github/prompts/fix-issue.prompt.md`](.github/prompts/fix-issue.prompt.md) | `/fix-issue issueNumber=N`: reads the issue, proposes a plan, branches, edits, verifies (lint, build, Playwright) and opens a PR to `master`. |
 | [`.github/prompts/review.prompt.md`](.github/prompts/review.prompt.md) | `/review target=local` or `target=live`: read-only review of the content rules and the pages, reported as a list of findings. |
 
@@ -44,7 +44,7 @@ To use it, open the repo in VS Code, start the servers from `.vscode/mcp.json` (
 
 All resume content lives in [`src/data/resume.js`](src/data/resume.js), one entry per locale (`zh-TW`, `en`). UI labels are in [`src/i18n/index.js`](src/i18n/index.js).
 
-- Only add facts that can be backed by a source; follow the wording of Gordon's 104 resume.
+- Only add facts that can be backed by a source; follow the wording of Gordon's 104 resume. Facts provided directly by Gordon may also be used, in Gordon's own wording.
 - Age, phone number, address, gender, military service and the current employer's name are intentionally left out.
 
 ## Project structure

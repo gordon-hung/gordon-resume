@@ -34,7 +34,7 @@ npm run lint
 | 檔案 | 用途 |
 |---|---|
 | [`.vscode/mcp.json`](.vscode/mcp.json) | MCP server：**GitHub**（`https://api.githubcopilot.com/mcp/`，處理 issue 與 PR）與 **Playwright**（`@playwright/mcp`，開啟網站、截圖、檢查中英切換）。不存放任何 token，GitHub 透過 VS Code 登入。 |
-| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Copilot 遵守的規則：履歷事實只依 Gordon 2025-09 的 104 履歷、不放年齡／電話／住址／性別／兵役、Email 只用 `gordonhung1990@gmail.com`、commit 作者使用 repo 的 noreply 設定、每次修改後執行 `npm run lint` 與 `npm run build`。 |
+| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Copilot 遵守的規則：履歷事實只依 Gordon 2025-09 的 104 履歷（Gordon 本人另外提供的事實也可以用）、不放年齡／電話／住址／性別／兵役、Email 只用 `gordonhung1990@gmail.com`、commit 作者使用 repo 的 noreply 設定、每次修改後執行 `npm run lint` 與 `npm run build`。 |
 | [`.github/prompts/fix-issue.prompt.md`](.github/prompts/fix-issue.prompt.md) | `/fix-issue issueNumber=N`：讀取 issue、提出計畫、建立分支、修改、驗證（lint、build、Playwright）並開 PR 到 `master`。 |
 | [`.github/prompts/review.prompt.md`](.github/prompts/review.prompt.md) | `/review target=local` 或 `target=live`：唯讀審查內容規則與畫面，輸出問題清單。 |
 
@@ -44,7 +44,7 @@ npm run lint
 
 履歷內容都在 [`src/data/resume.js`](src/data/resume.js)，依語系（`zh-TW`、`en`）各一份；介面文字在 [`src/i18n/index.js`](src/i18n/index.js)。
 
-- 只放有根據的事實，用語依 Gordon 的 104 履歷。
+- 只放有根據的事實，用語依 Gordon 的 104 履歷；Gordon 本人另外提供的事實也可以用，用語照 Gordon 提供的原文。
 - 刻意不放年齡、電話、住址、性別、兵役，以及目前任職公司的名稱。
 
 ## 專案結構
