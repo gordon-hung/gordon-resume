@@ -78,7 +78,7 @@ export default {
     location: '台灣 台中',
     summary: [
       '我是 Gordon Hung，來自台灣台中的 Senior Software Development Engineer，自 2013 年起投入軟體開發，擁有 12 年以上經驗，專注於 .NET 後端開發，求職方向為 Senior Backend Developer。善於找出問題、分析問題、解決問題。',
-      '工作上曾主導事件驅動架構（EDA）串接多個第三方紀錄、導入 OpenTelemetry 建立分散式追蹤、日誌與指標，並負責專案移轉至 .NET 8、MySQL 查詢與索引優化、補齊單元測試；也曾擔任 Lead SDE，管理9~12人。實務上使用過 SQL Server、MySQL、MariaDB、PostgreSQL、MongoDB、Redis、RabbitMQ 與 Kubernetes。',
+      '工作上曾主導事件驅動架構（EDA）串接多個第三方紀錄、導入 OpenTelemetry 建立分散式追蹤、日誌與指標，並負責專案移轉至 .NET 8 及升級至 .NET 10、MySQL 查詢與索引優化、補齊單元測試；也曾擔任 Lead SDE，管理9~12人。實務上使用過 SQL Server、MySQL、MariaDB、PostgreSQL、MongoDB、Redis、RabbitMQ 與 Kubernetes。',
       '我熱衷研究並實踐現代軟體架構與雲原生技術，習慣透過建立可執行的學習專案掌握新技術並分享知識：在 GitHub 上公開維護超過 40 個 ghlearning 系列專案，多數已升級至 .NET 11，並以 GitHub Actions 進行建置與測試。',
     ],
     highlights: [
@@ -120,12 +120,13 @@ export default {
         date: '2024/11 – 至今',
         bullets: [
           '負責將專案從舊框架移轉至 .NET 8，並進行程式重構與 MySQL 查詢、索引優化。',
+          '將專案從 .NET 8 升級至 .NET 10。',
           '補齊單元測試，並以 Jaeger 進行效能監控。',
           '協助團隊進行 SQL 優化並提供技術指導。',
           '開發社區點餐系統，使用 Event Source 進行表單設計。',
           '統計報表使用 Event Source 搭配 RabbitMQ 進行消息處理，並將數據上傳至 GCS。',
         ],
-        tags: ['.NET 8', 'MySQL', 'Jaeger', 'RabbitMQ', 'Event Source', 'GCS'],
+        tags: ['.NET 10', '.NET 8', 'MySQL', 'Jaeger', 'RabbitMQ', 'Event Source', 'GCS'],
       },
       {
         key: 'ruipu',
@@ -222,7 +223,7 @@ export default {
     location: 'Taichung, Taiwan',
     summary: [
       'I am Gordon Hung, a Senior Software Development Engineer from Taichung, Taiwan, with more than 12 years of software development experience since 2013. I focus on .NET back-end development and I am looking for a Senior Backend Developer role. I am good at identifying, analysing and solving problems.',
-      'At work I have led an event-driven architecture (EDA) that integrates records from multiple third parties, introduced OpenTelemetry for distributed tracing, logs and metrics, migrated projects to .NET 8, optimised MySQL queries and indexes and added unit tests. I also worked as a Lead SDE (管理9~12人). I have used SQL Server, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, RabbitMQ and Kubernetes in production work.',
+      'At work I have led an event-driven architecture (EDA) that integrates records from multiple third parties, introduced OpenTelemetry for distributed tracing, logs and metrics, migrated projects to .NET 8 and then upgraded them to .NET 10, optimised MySQL queries and indexes and added unit tests. I also worked as a Lead SDE (管理9~12人). I have used SQL Server, MySQL, MariaDB, PostgreSQL, MongoDB, Redis, RabbitMQ and Kubernetes in production work.',
       'I am keen on putting modern software architecture and cloud-native technology into practice, and I learn new technology by building runnable sample projects and sharing them: I maintain more than 40 public ghlearning repositories on GitHub, most of them upgraded to .NET 11 and built and tested with GitHub Actions.',
     ],
     highlights: [
@@ -265,12 +266,13 @@ export default {
         date: 'Nov 2024 – Present',
         bullets: [
           'Migrated projects from a legacy framework to .NET 8, refactored code and optimised MySQL queries and indexes.',
+          'Upgraded projects from .NET 8 to .NET 10.',
           'Added unit tests and used Jaeger for performance monitoring.',
           'Helped the team optimise SQL and provided technical guidance.',
           'Built a community food-ordering system, using Event Source for form design.',
           'Statistical reports use Event Source with RabbitMQ for message processing, and the data is uploaded to GCS.',
         ],
-        tags: ['.NET 8', 'MySQL', 'Jaeger', 'RabbitMQ', 'Event Source', 'GCS'],
+        tags: ['.NET 10', '.NET 8', 'MySQL', 'Jaeger', 'RabbitMQ', 'Event Source', 'GCS'],
       },
       {
         key: 'ruipu',
