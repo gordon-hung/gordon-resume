@@ -1,0 +1,56 @@
+name: Review live site
+
+# Automated part of .github/prompts/review.prompt.md. Runs after every successful Pages deployment;
+# the visual and wording judgement that needs a person stays in the Copilot review prompt.
+on:
+  workflow_run:
+    workflows: [Deploy to GitHub Pages]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-live
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://gordon-hung.github.io/gordon-resume/
+    steps:
+      # Check out the commit that was deployed, not whatever master points at now.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Content rules
+        id: content
+        run: npm run check:content
+
+      - name: Install Chromium
+        if: ${{ !cancelled() }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Live site
+        if: ${{ !cancelled() }}
+        run: npm run review:live
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: review-screenshots-${{ github.event.workflow_run.head_sha || github.sha }}
+          path: review-screenshots/
+          if-no-files-found: warn
+          retention-days: 30

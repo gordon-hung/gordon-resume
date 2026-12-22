@@ -21,11 +21,24 @@ npm run dev       # development server
 npm run build     # production build in dist/
 npm run preview   # serve the production build
 npm run lint
+npm run check:content   # content rules (see below)
+npm run review:live     # Playwright review of the live site; screenshots in review-screenshots/
 ```
 
 ## Deployment
 
 Every push to `master` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the site with Vite (`base: '/gordon-resume/'`) and publishes it to GitHub Pages: https://gordon-hung.github.io/gordon-resume/
+
+### Automated review after each deployment
+
+When a deployment succeeds, [`.github/workflows/review-live.yml`](.github/workflows/review-live.yml) runs the checks from [`review.prompt.md`](.github/prompts/review.prompt.md) that need no person (Copilot and MCP only run inside VS Code). It can also be started by hand from the Actions tab, and needs no secrets.
+
+| Step | What it checks |
+|---|---|
+| `npm run check:content` ([`scripts/check-content.mjs`](scripts/check-content.mjs)) | No age, phone number, ID number, address, gender or military service in the site's files; `gordonhung1990@gmail.com` is the only e-mail; the current employer is not named; `zh-TW` and `en` have the same experience, education, certification and project items in the same order, with the same number of bullets and tags; wording such as "Event Source" and "管理9~12人" is kept; every project link points to github.com/gordon-hung and opens. |
+| `npm run review:live` ([`scripts/review-live.mjs`](scripts/review-live.mjs)) | With Playwright on the live site, at desktop (1366×900) and phone (390×844) sizes: all 7 sections render, no sideways scrolling, images, hero background and icon font load, contact links are right, Chinese → English → Chinese switching works, no console errors or failed requests, the menu scrolls to each section, reloading on `#certifications` stays there, and `/gordon-resume/about` loads the site. |
+
+Any failed check fails the workflow, and the job summary lists each check. Full-page screenshots (desktop and phone, in both languages) are uploaded as the `review-screenshots-<commit>` artifact and kept for 30 days. Wording, translation quality and how the page looks still need the Copilot `/review` prompt or a person.
 
 ## Copilot Agent Mode (MCP)
 
@@ -55,6 +68,7 @@ All resume content lives in [`src/data/resume.js`](src/data/resume.js), one entr
 | `src/i18n/` | Vue I18n setup and UI labels |
 | `src/components/` | Header, hero, about, experience/education timeline, skills, projects, certifications and footer |
 | `src/views/ResumePage.vue` | Single page that composes the sections |
+| `scripts/` | Content-rule check and live-site review used by the review workflow |
 | `public/assets/` | Template CSS, fonts and images |
 
 ## History

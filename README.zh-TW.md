@@ -21,11 +21,24 @@ npm run dev       # 開發伺服器
 npm run build     # 產出正式版至 dist/
 npm run preview   # 預覽正式版
 npm run lint
+npm run check:content   # 內容規則檢查（見下方）
+npm run review:live     # 用 Playwright 審查線上網站，截圖存在 review-screenshots/
 ```
 
 ## 部署
 
 每次 push 到 `master` 都會執行 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)，以 Vite 建置（`base: '/gordon-resume/'`）並發布到 GitHub Pages：https://gordon-hung.github.io/gordon-resume/
+
+### 部署後自動審查
+
+部署成功後會觸發 [`.github/workflows/review-live.yml`](.github/workflows/review-live.yml)，把 [`review.prompt.md`](.github/prompts/review.prompt.md) 中不需要人判斷的檢查自動執行（Copilot 與 MCP 只能在 VS Code 裡用）。也可以在 Actions 頁面手動執行，不需要任何 secret。
+
+| 步驟 | 檢查內容 |
+|---|---|
+| `npm run check:content`（[`scripts/check-content.mjs`](scripts/check-content.mjs)） | 網站檔案中沒有年齡、電話、身分證字號、住址、性別、兵役；Email 只有 `gordonhung1990@gmail.com`；不顯示目前公司名稱；`zh-TW` 與 `en` 的經歷、學歷、證照、專案項目與順序一致，條列與 tags 數量相同；「Event Source」、「管理9~12人」等原文保留；專案連結都指向 github.com/gordon-hung 且能開啟。 |
+| `npm run review:live`（[`scripts/review-live.mjs`](scripts/review-live.mjs)） | 用 Playwright 測線上網站，桌機（1366×900）與手機（390×844）各一輪：7 個區塊都有顯示、沒有橫向捲動、圖片／主視覺背景／圖示字型有載入、聯絡連結正確、中文 → English → 中文切換正常、console 沒有錯誤且資源都有載入、導覽列能捲到各區塊、在 `#certifications` 重新整理仍停在該區塊、直接開 `/gordon-resume/about` 會載入網站。 |
+
+任何一項沒通過，workflow 就會失敗，job summary 會列出每一項結果。桌機與手機、中英文的全頁截圖會上傳為 `review-screenshots-<commit>` artifact，保留 30 天。用語、翻譯品質與畫面美觀仍需用 Copilot 的 `/review` prompt 或由人檢查。
 
 ## Copilot Agent Mode（MCP）
 
@@ -55,6 +68,7 @@ npm run lint
 | `src/i18n/` | Vue I18n 設定與介面文字 |
 | `src/components/` | 導覽列、主視覺、關於我、經歷／學歷時間軸、技能、專案、證照與頁尾 |
 | `src/views/ResumePage.vue` | 組合各區塊的單一頁面 |
+| `scripts/` | 審查 workflow 使用的內容規則檢查與線上網站審查腳本 |
 | `public/assets/` | 範本的 CSS、字型與圖片 |
 
 ## 沿革

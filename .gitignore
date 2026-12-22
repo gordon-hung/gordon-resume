@@ -21,3 +21,6 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Screenshots from scripts/review-live.mjs
+review-screenshots/
