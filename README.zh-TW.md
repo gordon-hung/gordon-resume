@@ -23,6 +23,10 @@ npm run preview   # 預覽正式版
 npm run lint
 ```
 
+## 部署
+
+每次 push 到 `master` 都會執行 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)，以 Vite 建置（`base: '/gordon-resume/'`）並發布到 GitHub Pages：https://gordon-hung.github.io/gordon-resume/
+
 ## 修改內容
 
 履歷內容都在 [`src/data/resume.js`](src/data/resume.js)，依語系（`zh-TW`、`en`）各一份；介面文字在 [`src/i18n/index.js`](src/i18n/index.js)。

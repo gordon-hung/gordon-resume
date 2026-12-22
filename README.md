@@ -23,6 +23,10 @@ npm run preview   # serve the production build
 npm run lint
 ```
 
+## Deployment
+
+Every push to `master` runs [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the site with Vite (`base: '/gordon-resume/'`) and publishes it to GitHub Pages: https://gordon-hung.github.io/gordon-resume/
+
 ## Editing the content
 
 All resume content lives in [`src/data/resume.js`](src/data/resume.js), one entry per locale (`zh-TW`, `en`). UI labels are in [`src/i18n/index.js`](src/i18n/index.js).
