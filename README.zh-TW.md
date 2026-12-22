@@ -27,6 +27,19 @@ npm run lint
 
 每次 push 到 `master` 都會執行 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)，以 Vite 建置（`base: '/gordon-resume/'`）並發布到 GitHub Pages：https://gordon-hung.github.io/gordon-resume/
 
+## Copilot Agent Mode（MCP）
+
+本 repo 已設定好，可在 VS Code 以 GitHub Copilot Agent Mode 審查與維護：
+
+| 檔案 | 用途 |
+|---|---|
+| [`.vscode/mcp.json`](.vscode/mcp.json) | MCP server：**GitHub**（`https://api.githubcopilot.com/mcp/`，處理 issue 與 PR）與 **Playwright**（`@playwright/mcp`，開啟網站、截圖、檢查中英切換）。不存放任何 token，GitHub 透過 VS Code 登入。 |
+| [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Copilot 遵守的規則：履歷事實只依 Gordon 2025-09 的 104 履歷、不放年齡／電話／住址／性別／兵役、Email 只用 `gordonhung1990@gmail.com`、commit 作者使用 repo 的 noreply 設定、每次修改後執行 `npm run lint` 與 `npm run build`。 |
+| [`.github/prompts/fix-issue.prompt.md`](.github/prompts/fix-issue.prompt.md) | `/fix-issue issueNumber=N`：讀取 issue、提出計畫、建立分支、修改、驗證（lint、build、Playwright）並開 PR 到 `master`。 |
+| [`.github/prompts/review.prompt.md`](.github/prompts/review.prompt.md) | `/review target=local` 或 `target=live`：唯讀審查內容規則與畫面，輸出問題清單。 |
+
+使用方式：以 VS Code 開啟 repo，啟動 `.vscode/mcp.json` 裡的 server（Playwright 需要 Node.js），將 Copilot Chat 切換到 **Agent** 模式後執行上述 prompt。
+
 ## 修改內容
 
 履歷內容都在 [`src/data/resume.js`](src/data/resume.js)，依語系（`zh-TW`、`en`）各一份；介面文字在 [`src/i18n/index.js`](src/i18n/index.js)。
