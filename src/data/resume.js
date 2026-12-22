@@ -22,7 +22,7 @@ const contact = {
 
 // Skill names are proper nouns, so both locales share them; only the category labels are translated.
 const skillGroups = [
-  { key: 'languages', items: ['C#', '.NET 11 / .NET 8 / .NET Core', '.NET Framework', 'ASP.NET Core Web API', 'gRPC', 'SignalR', 'WebSocket', 'WCF', 'Entity Framework Core', 'MediatR', 'FluentValidation', 'Scrutor', 'JWT'] },
+  { key: 'languages', items: ['C#', '.NET 11 / .NET 10 / .NET 8 / .NET Core', '.NET Framework', 'ASP.NET Core Web API', 'gRPC', 'SignalR', 'WebSocket', 'WCF', 'Entity Framework Core', 'MediatR', 'FluentValidation', 'Scrutor', 'JWT'] },
   { key: 'architecture', items: ['Clean Architecture', 'Domain-Driven Design', 'CQRS', 'Event-Driven Architecture', 'Event Source', 'Three-Layer Architecture', 'Repository / Unit of Work'] },
   { key: 'cloudNative', items: ['Docker', 'Docker Compose', 'Kubernetes', 'Helm', '.NET Aspire', 'Linux', 'Jenkins', 'GitHub Actions', 'Git / Gitea', 'TFS', 'CI/CD'] },
   { key: 'messaging', items: ['RabbitMQ', 'MassTransit', 'Rebus', 'NATS', 'MQTT', 'Redis / Redis Cluster', 'FusionCache', 'TPL Dataflow', 'System.Threading.Channels'] },
