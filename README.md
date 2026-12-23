@@ -71,6 +71,10 @@ All resume content lives in [`src/data/resume.js`](src/data/resume.js), one entr
 | `scripts/` | Content-rule check and live-site review used by the review workflow |
 | `public/assets/` | Template CSS, fonts and images |
 
+## License
+
+The source code written for this site is released under the [MIT License](LICENSE.txt). The license does not cover the resume content (all rights reserved) or third-party material such as the UIdeck template, Bootstrap and Font Awesome, which keep their own terms. See [LICENSE.txt](LICENSE.txt) for the exact scope.
+
 ## History
 
 Migrated in 2026 from Vue 2 + Vue CLI (Element UI, Vuex, vue-i18n 8) to Vue 3 + Vite (Element Plus, vue-i18n 11, vue-router 5). The empty Vuex store was removed.

@@ -71,6 +71,10 @@ npm run review:live     # 用 Playwright 審查線上網站，截圖存在 revie
 | `scripts/` | 審查 workflow 使用的內容規則檢查與線上網站審查腳本 |
 | `public/assets/` | 範本的 CSS、字型與圖片 |
 
+## 授權
+
+本網站自行撰寫的程式碼以 [MIT License](LICENSE.txt) 釋出。授權範圍不包含履歷內容（保留所有權利），也不包含 UIdeck 範本、Bootstrap、Font Awesome 等第三方素材，這些素材依各自的授權條款。確切範圍請見 [LICENSE.txt](LICENSE.txt)。
+
 ## 沿革
 
 2026 年由 Vue 2 + Vue CLI（Element UI、Vuex、vue-i18n 8）遷移至 Vue 3 + Vite（Element Plus、vue-i18n 11、vue-router 5），並移除空的 Vuex store。
