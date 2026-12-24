@@ -36,10 +36,10 @@ const skillGroups = [
 
 const projectRepos = {
   ddd: 'ghlearning-ddd-sample',
-  clean: 'ghlearning-cleanarchitecture',
+  clean: 'ghlearning-cleanarchitecture-sample',
   cqrs: 'ghlearning-cqrs-sample',
   aspire: 'ghlearning-aspire-rabbitmq-sample',
-  otel: 'ghlearning-opentelemetry',
+  otel: 'ghlearning-opentelemetry-sample',
   k8s: 'ghlearning-kubernetes-client-sample',
   mq: 'ghlearning-masstransit-rabbitmq-sample',
   csharp: 'ghlearning-csharp',
